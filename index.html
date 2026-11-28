@@ -4,6 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Abdullah WK — Portfolio</title>
+<meta name="description" content="Abdullah WK — طالب علوم حاسوب في جامعة تكريت ومطوّر ناشئ. مهاراتي ومشاريعي وتعليمي.">
+<meta name="theme-color" content="#080c14">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Abdullah WK — Portfolio">
+<meta property="og:description" content="طالب علوم حاسوب · مطوّر ناشئ · جامعة تكريت">
+<meta property="og:url" content="https://abdullah478.github.io/CV/">
+<meta property="og:image" content="https://abdullah478.github.io/CV/A.jpg">
+<meta name="twitter:card" content="summary">
+<script>try{var t=localStorage.getItem('theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}</script>
 <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=JetBrains+Mono:wght@300;400;700&display=swap" rel="stylesheet">
 <style>
 :root {
@@ -33,9 +42,12 @@
 }
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
 html{scroll-behavior:smooth;}
-body{font-family:var(--sans);background:var(--c-bg);color:var(--c-text);min-height:100vh;transition:background .5s,color .5s;overflow-x:hidden;cursor:none;}
+body{font-family:var(--sans);background:var(--c-bg);color:var(--c-text);min-height:100vh;transition:background .5s,color .5s;overflow-x:hidden;}
 
 /* CURSOR */
+.cur,.cur-r{display:none;}
+body.mouse .cur,body.mouse .cur-r{display:block;}
+@media (hover:hover) and (pointer:fine){body{cursor:none;}}
 .cur{position:fixed;width:10px;height:10px;background:var(--c-accent);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);mix-blend-mode:difference;transition:width .3s,height .3s;}
 .cur-r{position:fixed;width:38px;height:38px;border:1.5px solid var(--c-accent);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);opacity:.45;transition:width .3s,height .3s,opacity .3s;}
 .cur.big{width:5px;height:5px;}
@@ -66,7 +78,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:500;height:64px;padding:0 2.5rem
 .tknob{position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;background:var(--c-grad);transition:transform .4s cubic-bezier(.68,-.55,.27,1.55);display:flex;align-items:center;justify-content:center;font-size:11px;}
 [data-theme="light"] .tknob{transform:translateX(-25px);}
 .nav-avatar-wrap{position:relative;width:34px;height:34px;}
-.nav-avatar{width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:center top;border:2px solid var(--p);}
+.nav-avatar{width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:center top;border:2px solid var(--c-accent);}
 
 /* LAYOUT */
 main{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:5rem 2rem 6rem;}
@@ -102,7 +114,7 @@ main{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:5rem 2re
 .h-card{opacity:0;animation:rv .9s .4s ease forwards;}
 .av-wrap{position:relative;width:100%;padding-bottom:100%;}
 .av-bg{position:absolute;inset:0;border-radius:22px;background:var(--c-grad);opacity:.13;filter:blur(24px);animation:of 7s infinite;}
-.av-box{position:absolute;inset:0;border-radius:22px;background:var(--c-surface);border:1px solid var(--c-border2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8rem;overflow:hidden;}
+.av-box{position:absolute;inset:0;border-radius:22px;background:var(--c-surface);border:1px solid var(--c-border2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6rem;padding:.6rem;overflow:hidden;}
 .av-box::before{content:'';position:absolute;top:-35%;right:-35%;width:70%;height:70%;background:radial-gradient(circle,var(--c-accent) 0%,transparent 65%);opacity:.07;}
 .av-emoji{font-size:4.5rem;line-height:1;}
 .av-tag{font-family:var(--mono);font-size:.65rem;color:var(--c-text3);letter-spacing:1px;}
@@ -162,7 +174,7 @@ main{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:5rem 2re
   font-weight: 700;
   color: #fff;
   text-decoration: none;
-  background: var(--grad);
+  background: var(--c-grad);
   padding: .45rem 1rem;
   border-radius: 8px;
   transition: all .25s;
@@ -172,7 +184,7 @@ main{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:5rem 2re
 .pj-link:hover {
   opacity: 1;
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px var(--glow);
+  box-shadow: 0 6px 20px var(--c-glow);
 }
 
 /* EDUCATION */
@@ -211,6 +223,11 @@ footer{position:relative;z-index:1;text-align:center;padding:3rem 2rem;border-to
 .revc.vis>*:nth-child(5){transition-delay:.45s;opacity:1;transform:translateY(0);}
 .revc.vis>*:nth-child(6){transition-delay:.55s;opacity:1;transform:translateY(0);}
 
+/* REDUCED MOTION */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important;}
+}
+
 /* RESPONSIVE */
 @media(max-width:900px){
   #hero{grid-template-columns:1fr;min-height:auto;padding-top:1rem;}
@@ -220,12 +237,15 @@ footer{position:relative;z-index:1;text-align:center;padding:3rem 2rem;border-to
   .sk-grid{grid-template-columns:1fr;}
 }
 @media(max-width:600px){
-  nav{padding:0 1.2rem;}
-  .navul li{display:none;}
+  nav{padding:0 .9rem;gap:.5rem;}
+  .brand-t{display:none;}
+  .navul{flex:1;min-width:0;justify-content:center;overflow-x:auto;scrollbar-width:none;}
+  .navul::-webkit-scrollbar{display:none;}
+  .navul a{padding:.35rem .5rem;font-size:.78rem;white-space:nowrap;}
   main{padding:4rem 1.2rem 4rem;}
   .pj-grid{grid-template-columns:1fr;}
   .edu{grid-template-columns:1fr;}
-  .cur,.cur-r{display:none;}
+  body.mouse .cur,body.mouse .cur-r{display:none;}
   body{cursor:auto;}
 }
 </style>
@@ -248,7 +268,7 @@ footer{position:relative;z-index:1;text-align:center;padding:3rem 2rem;border-to
     <div class="nav-avatar-wrap">
       <img src="A.jpg" class="nav-avatar" alt="Abdullah WK">
     </div>
-    AWK.DEV
+    <span class="brand-t">AWK.DEV</span>
   </div>
   <ul class="navul" id="navul">
     <li><a href="#hero">الرئيسية</a></li>
@@ -256,7 +276,7 @@ footer{position:relative;z-index:1;text-align:center;padding:3rem 2rem;border-to
     <li><a href="#projects">المشاريع</a></li>
     <li><a href="#education">التعليم</a></li>
   </ul>
-  <button class="ttog" onclick="toggleTheme()" aria-label="theme">
+  <button class="ttog" onclick="toggleTheme()" aria-label="تبديل الوضع الليلي والنهاري">
     <div class="tknob" id="tknob">🌙</div>
   </button>
 </nav>
@@ -280,38 +300,38 @@ footer{position:relative;z-index:1;text-align:center;padding:3rem 2rem;border-to
       <div><div class="stat-n">∞</div><div class="stat-l">شغف بالتعلم</div></div>
     </div>
     <div class="socials">
-      <a class="sbtn" href="https://x.com/abdulla49101251" target="_blank">
+      <a class="sbtn" href="https://x.com/abdulla49101251" target="_blank" rel="noopener noreferrer">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.742l7.732-8.855L1.254 2.25H8.08l4.253 5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
         <span>Twitter</span>
       </a>
-      <a class="sbtn" href="https://t.me/A_9bD" target="_blank">
+      <a class="sbtn" href="https://t.me/A_9bD" target="_blank" rel="noopener noreferrer">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.248l-1.97 9.289c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12l-6.871 4.326-2.962-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.833.932z"/></svg>
         <span>Telegram</span>
       </a>
-      <a class="sbtn" href="https://www.facebook.com/abdullah.aliraqi.3990?locale=ar_AR" target="_blank">
+      <a class="sbtn" href="https://www.facebook.com/abdullah.aliraqi.3990?locale=ar_AR" target="_blank" rel="noopener noreferrer">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
         <span>Facebook</span>
       </a>
-      <a class="sbtn" href="https://github.com/Abdullah478" target="_blank">
+      <a class="sbtn" href="https://github.com/Abdullah478" target="_blank" rel="noopener noreferrer">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
         <span>GitHub</span>
       </a>
-      <a class="sbtn" href="https://www.instagram.com/a7_5k?utm_source=qr" target="_blank">
+      <a class="sbtn" href="https://www.instagram.com/a7_5k?utm_source=qr" target="_blank" rel="noopener noreferrer">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
         <span>Instagram</span>
       </a>
-      <a class="sbtn" href="https://www.tiktok.com/@abdullah_4_8" target="_blank">
+      <a class="sbtn" href="https://www.tiktok.com/@abdullah_4_8" target="_blank" rel="noopener noreferrer">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.52V6.75a4.85 4.85 0 01-1.01-.06z"/></svg>
         <span>TikTok</span>
-        <a class="sbtn" href="https://tellonym.me/Abd_478?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQMMjU2MjgxMDQwNTU4AAGn0wKd0xt2M7AG_S5SxB9hfxMealgfaXLYvZWCpNQ4cHa0l6Nk0ZnGd4GonoU_aem_gf57rBkLZVNpW57QTjssUQ" target="_blank">
+      </a>
+      <a class="sbtn" href="https://tellonym.me/Abd_478" target="_blank" rel="noopener noreferrer">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15v-4H7l5-8v4h4l-5 8z"/></svg>
-          <span>tellnoym</span>
+          <span>Tellonym</span>
           
       </a>
-      <a class="sbtn" href="mailto:abdullah.w.kamel@st.tu.edu.iq" target="_blank">
+      <a class="sbtn" href="mailto:abdullah.w.kamel@st.tu.edu.iq">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
         <span>Email</span>
-      </a>
       </a>
     </div>
   </div>
@@ -320,7 +340,7 @@ footer{position:relative;z-index:1;text-align:center;padding:3rem 2rem;border-to
     <div class="av-wrap">
       <div class="av-bg"></div>
       <div class="av-box">
-        <img src="A.jpg" alt="Abdullah WK" style="width:100%;height:80%;object-fit:cover;border-radius:16px;position:relative;z-index:1;">
+        <img src="A.jpg" alt="Abdullah WK" style="width:100%;flex:1 1 0;min-height:0;object-fit:cover;object-position:center top;border-radius:16px;position:relative;z-index:1;">
         <div class="av-tag">ABDULLAH WK</div>
         <div class="av-code">abdullah.w.kamel@st.tu.edu.iq</div>
       </div>
@@ -425,49 +445,29 @@ footer{position:relative;z-index:1;text-align:center;padding:3rem 2rem;border-to
       <div class="pj-name">موقع المدرسة</div>
       <div class="pj-desc">أول مشروع حقيقي — موقع ويب للمدرسة التي درست فيها. خطوتي الأولى من التمارين إلى شيء حقيقي على الإنترنت.</div>
       <div class="pj-tags"><span class="pt">HTML</span><span class="pt">CSS</span></div>
-      <a href="https://abdullah478.github.io/AbuObaida" target="_blank" class="pj-link">
+      <a href="https://abdullah478.github.io/AbuObaida" target="_blank" rel="noopener noreferrer" class="pj-link">
         <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7zm-2 16H5V5h7V3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h9c1.1 0 2-.9 2-2v-7h-2v7z"/></svg>
         عرض المشروع
       </a>
     </div>
 
-    <div class="pj-card emp">
+    <div class="pj-card">
       <div class="pj-num">// P-002</div>
-      <div class="pj-ico">⏳</div>
-      <div class="pj-name">قادم قريبًا...</div>
-      <div class="pj-desc">خانة محجوزة — ربما أول مشروع بـ Python أو JS.</div>
-      <div class="pj-tags"><span class="pt">???</span></div>
+      <div class="pj-ico">💻</div>
+      <div class="pj-name">موقع السيرة الذاتية</div>
+      <div class="pj-desc">هذا الموقع الذي تتصفحه — صفحة شخصية متجاوبة مع وضع ليلي ونهاري، مبنية بـ HTML وCSS وJavaScript.</div>
+      <div class="pj-tags"><span class="pt">HTML</span><span class="pt">CSS</span><span class="pt">JavaScript</span></div>
+      <a href="https://github.com/Abdullah478/CV" target="_blank" rel="noopener noreferrer" class="pj-link">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7zm-2 16H5V5h7V3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h9c1.1 0 2-.9 2-2v-7h-2v7z"/></svg>
+        الكود على GitHub
+      </a>
     </div>
 
     <div class="pj-card emp">
       <div class="pj-num">// P-003</div>
-      <div class="pj-ico">🔮</div>
-      <div class="pj-name">مشروع مستقبلي</div>
-      <div class="pj-desc">الأفكار تُبنى خلف الكواليس، سيأتي وقتها.</div>
-      <div class="pj-tags"><span class="pt">???</span></div>
-    </div>
-
-    <div class="pj-card emp">
-      <div class="pj-num">// P-004</div>
-      <div class="pj-ico">🚀</div>
-      <div class="pj-name">مشروع مستقبلي</div>
-      <div class="pj-desc">محجوزة لأحلام كبيرة تحت البناء.</div>
-      <div class="pj-tags"><span class="pt">???</span></div>
-    </div>
-
-    <div class="pj-card emp">
-      <div class="pj-num">// P-005</div>
-      <div class="pj-ico">💡</div>
-      <div class="pj-name">مشروع مستقبلي</div>
-      <div class="pj-desc">الأفضل دائمًا قادم — ترقّب! ✨</div>
-      <div class="pj-tags"><span class="pt">???</span></div>
-    </div>
-
-    <div class="pj-card emp">
-      <div class="pj-num">// P-006</div>
-      <div class="pj-ico">🌟</div>
-      <div class="pj-name">مشروع مستقبلي</div>
-      <div class="pj-desc">محجوزة للمستقبل المشرق إن شاء الله.</div>
+      <div class="pj-ico">⏳</div>
+      <div class="pj-name">قادم قريبًا...</div>
+      <div class="pj-desc">خانة محجوزة — ربما أول مشروع بـ Python أو JS.</div>
       <div class="pj-tags"><span class="pt">???</span></div>
     </div>
 
@@ -488,7 +488,7 @@ footer{position:relative;z-index:1;text-align:center;padding:3rem 2rem;border-to
           حاليًا في <strong>المرحلة الثالثة</strong>، أدرس مواد تشمل: البرمجة بـ C++، قواعد البيانات، الرياضيات المنفصلة، تحليل وتصميم الخوارزميات، ومبادئ الشبكات والأنظمة.
           أسعى لتطبيق كل ما أتعلمه في مشاريع عملية حقيقية بجانب المنهج الأكاديمي.
         </div>
-        <div class="edu-bx">🟢طالب نشط · المرحلة الثالثة</div>
+        <div class="edu-bx">🟢 طالب نشط · المرحلة الثالثة</div>
       </div>
     </div>
   </div>
@@ -532,7 +532,7 @@ footer{position:relative;z-index:1;text-align:center;padding:3rem 2rem;border-to
 /* CURSOR */
 const cur=document.getElementById('cur'),curR=document.getElementById('curR');
 let mx=0,my=0,rx=0,ry=0;
-document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
+document.addEventListener('mousemove',e=>{if(!document.body.classList.contains('mouse')){rx=e.clientX;ry=e.clientY;document.body.classList.add('mouse');}mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px';});
 (function animR(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;curR.style.left=rx+'px';curR.style.top=ry+'px';requestAnimationFrame(animR);})();
 document.querySelectorAll('a,button,.sk-card,.pj-card,.int-card').forEach(el=>{
   el.addEventListener('mouseenter',()=>{cur.classList.add('big');curR.classList.add('big');});
@@ -540,10 +540,12 @@ document.querySelectorAll('a,button,.sk-card,.pj-card,.int-card').forEach(el=>{
 });
 
 /* THEME */
-let dark=true;
+let dark=document.documentElement.getAttribute('data-theme')!=='light';
+document.getElementById('tknob').textContent=dark?'\u{1F319}':'☀️';
 function toggleTheme(){
   dark=!dark;
   document.documentElement.setAttribute('data-theme',dark?'dark':'light');
+  try{localStorage.setItem('theme',dark?'dark':'light');}catch(e){}
   document.getElementById('tknob').textContent=dark?'🌙':'☀️';
 }
 
