@@ -348,9 +348,11 @@ canvas#arabesqueCanvas {
 /* PROJECTS GRID (WITH ARCHED GOLD ACCENT) */
 .proj-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(6, 1fr);
   gap: 1.25rem;
 }
+.pj-card { grid-column: span 3; }
+.pj-card.is-feature { grid-column: 1 / -1; }
 .pj-card {
   position: relative;
   background: var(--ivory-card);
@@ -363,7 +365,7 @@ canvas#arabesqueCanvas {
   cursor: pointer;
   transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
 }
-.pj-card.hidden { display: none; }
+.pj-card.hidden { display: none !important; }
 .pj-card:hover {
   transform: translateY(-5px);
   border-color: var(--gold);
@@ -395,6 +397,25 @@ canvas#arabesqueCanvas {
 .pj-open:focus-visible { outline: none; }
 .pj-open:focus-visible::after { outline: 3px solid var(--gold-bright); outline-offset: 2px; }
 .pj-foot .pj-link { position: relative; z-index: 2; }
+
+/* FEATURED + COMPACT CARDS */
+.pj-card.is-feature, .pj-card.is-row { display: grid; column-gap: 1.6rem; row-gap: 0.7rem; align-content: center; }
+.pj-card.is-feature > :not(.pj-shot), .pj-card.is-row > :not(.pj-shot) { grid-column: 2; }
+.pj-card.is-feature { grid-template-columns: 1.25fr 1fr; padding: 1.8rem; }
+.pj-card.is-feature .pj-shot { grid-column: 1; grid-row: 1 / span 5; margin: 0; align-self: center; }
+.pj-card.is-feature .pj-name { font-size: 1.45rem; }
+.pj-card.is-feature .pj-desc { font-size: 0.95rem; flex: none; }
+.pj-card.is-row { grid-template-columns: 92px 1fr; column-gap: 1.1rem; row-gap: 0.45rem; align-content: start; }
+.pj-card.is-row .pj-shot { grid-column: 1; grid-row: 1 / span 5; margin: 0; aspect-ratio: 1 / 1; align-self: start; }
+.pj-card.is-row .pj-shot.icon img { width: 60px; height: 60px; border-radius: 16px; }
+.pj-card.is-row .shot-tag { display: none; }
+.pj-card.is-row .pj-icon-arch { display: none; }
+.pj-card.is-row .pj-top { justify-content: flex-start; }
+@media (max-width: 880px) {
+  .pj-card.is-feature { display: flex; padding: 1.6rem; }
+  .pj-card.is-feature .pj-shot { margin: -0.4rem -0.4rem 0.2rem; }
+  .pj-card.is-feature .pj-name { font-size: 1.2rem; }
+}
 .pj-desc { font-size: 0.89rem; color: var(--ink-muted); line-height: 1.75; flex: 1; }
 .pj-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; }
 .pj-tags span {
@@ -514,6 +535,8 @@ canvas#arabesqueCanvas {
   .arch-stage { order: -1; }
   .arch-frame { width: 220px; }
   .proj-grid { grid-template-columns: repeat(2, 1fr); }
+  .pj-card { grid-column: auto; }
+  .pj-card.is-feature { grid-column: 1 / -1; }
 }
 @media (max-width: 620px) {
   .nav-links li:not(:has(.nav-cta)) { display: none; }
@@ -735,7 +758,7 @@ function renderProjects() {
   grid.innerHTML = PROJECTS.map(p => {
     const hidden = currentFilter !== 'all' && p.cat !== currentFilter;
     return `
-      <article class="pj-card ${hidden ? 'hidden' : ''}" data-id="${p.id}">
+      <article class="pj-card ${p.id === 'P-001' ? 'is-feature' : ''} ${p.shotKind === 'icon' ? 'is-row' : ''} ${hidden ? 'hidden' : ''}" data-id="${p.id}">
         <div class="pj-shot ${p.shot ? (p.shotKind || '') : 'empty'}">${p.shot ? `<img src="${p.shot}" alt="${p[lang][0]}" loading="lazy">${shotLabel(p) ? `<small class="shot-tag">${shotLabel(p)}</small>` : ''}` : `<span>${lang === 'ar' ? 'لقطات الشاشة قريبًا' : 'Screenshots soon'}</span>`}</div>
         <div class="pj-top">
           <div class="pj-icon-arch">
