@@ -390,6 +390,11 @@ canvas#arabesqueCanvas {
 }
 .pj-code { font-family: var(--mono); font-size: 0.72rem; color: var(--ink-muted); }
 .pj-name { font-size: 1.12rem; font-weight: 700; }
+.pj-open { font: inherit; color: inherit; background: none; border: 0; padding: 0; text-align: start; cursor: pointer; }
+.pj-open::after { content: ""; position: absolute; inset: 0; border-radius: 20px; }
+.pj-open:focus-visible { outline: none; }
+.pj-open:focus-visible::after { outline: 3px solid var(--gold-bright); outline-offset: 2px; }
+.pj-foot .pj-link { position: relative; z-index: 2; }
 .pj-desc { font-size: 0.89rem; color: var(--ink-muted); line-height: 1.75; flex: 1; }
 .pj-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; }
 .pj-tags span {
@@ -436,7 +441,7 @@ canvas#arabesqueCanvas {
 [data-sections="emerald"] .edu-yr { color: var(--gold); }
 .edu-sch { font-size: 1.25rem; font-weight: 700; margin: 0.2rem 0; }
 .edu-maj { font-size: 0.94rem; font-weight: 600; color: var(--ink-muted); margin-bottom: 0.65rem; }
-.edu-dt { font-size: 0.92rem; color: var(--ink-muted); line-height: 1.85; }
+.edu-dt { font-size: 0.92rem; color: var(--ink-muted); line-height: 1.85; max-width: 68ch; }
 
 
 /* EMERALD CLOSING FOOTER BAND */
@@ -522,7 +527,6 @@ canvas#arabesqueCanvas {
 .m-shot { width: 100%; border-radius: 12px; border: 1px solid var(--border-gold); margin-bottom: 1rem; display: block; }
 .modal-card { max-height: 92vh; overflow-y: auto; max-width: 560px; }
 :focus-visible { outline: 3px solid var(--gold-bright); outline-offset: 3px; border-radius: 6px; }
-.pj-card:focus-visible { outline-offset: 2px; border-radius: 20px; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; scroll-behavior: auto !important; } }
 
 .hero-stack { font-family: var(--mono); font-size: 0.9rem; letter-spacing: 0.02em; color: var(--gold-bright); opacity: 0.9; margin-bottom: 1.8rem; text-align: right; }
@@ -731,30 +735,31 @@ function renderProjects() {
   grid.innerHTML = PROJECTS.map(p => {
     const hidden = currentFilter !== 'all' && p.cat !== currentFilter;
     return `
-      <article class="pj-card ${hidden ? 'hidden' : ''}" data-id="${p.id}" role="button" tabindex="0" aria-haspopup="dialog" aria-label="${p[lang][0]}">
+      <article class="pj-card ${hidden ? 'hidden' : ''}" data-id="${p.id}">
         <div class="pj-shot ${p.shot ? (p.shotKind || '') : 'empty'}">${p.shot ? `<img src="${p.shot}" alt="${p[lang][0]}" loading="lazy">${shotLabel(p) ? `<small class="shot-tag">${shotLabel(p)}</small>` : ''}` : `<span>${lang === 'ar' ? 'لقطات الشاشة قريبًا' : 'Screenshots soon'}</span>`}</div>
         <div class="pj-top">
           <div class="pj-icon-arch">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            ${p.cat === 'mobile'
+              ? `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg>`
+              : `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2.5"/><path d="M2 9h20"/><path d="M6 6.5h.01M9 6.5h.01"/></svg>`}
           </div>
           <span class="pj-code">// ${p.id}</span>
         </div>
-        <h3 class="pj-name">${p[lang][0]}</h3>
+        <h3 class="pj-name"><button class="pj-open" type="button" aria-haspopup="dialog">${p[lang][0]}</button></h3>
         <p class="pj-desc">${p[lang][1]}</p>
         <div class="pj-tags">${p.tags.map(t => `<span>${t}</span>`).join('')}</div>
         <div class="pj-foot">
           <span class="pj-status ${p.status}">● ${p[lang][2]}</span>
           ${p.url
-            ? `<a class="pj-link" href="${p.url}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">${DICT[lang].view_live}</a>`
-            : `<span class="pj-link">${DICT[lang].details}</span>`}
+            ? `<a class="pj-link" href="${p.url}" target="_blank" rel="noopener noreferrer">${DICT[lang].view_live}</a>`
+            : `<span class="pj-link" aria-hidden="true">${DICT[lang].details}</span>`}
         </div>
       </article>
     `;
   }).join('');
 
-  grid.querySelectorAll('.pj-card').forEach(card => {
-    card.addEventListener('click', () => openModal(card.dataset.id));
-    card.addEventListener('keydown', e => { if (e.target === card && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openModal(card.dataset.id); } });
+  grid.querySelectorAll('.pj-open').forEach(btn => {
+    btn.addEventListener('click', () => openModal(btn.closest('.pj-card').dataset.id));
   });
 }
 
